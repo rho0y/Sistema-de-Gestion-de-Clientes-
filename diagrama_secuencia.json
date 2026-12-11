@@ -1,0 +1,359 @@
+{
+  "version": "32.7.9",
+  "pages": [
+    {
+      "id": "diagrama_secuencia",
+      "name": "diagrama_secuencia",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "t1",
+          "type": "node",
+          "parent": "1",
+          "label": "Diagrama de secuencia — Carga del CSV y consultas"
+        },
+        {
+          "id": "t2",
+          "type": "node",
+          "parent": "1",
+          "label": "Escenario: el usuario carga clientes.csv (con registros inválidos) y luego consulta por ID, ciudad y edad"
+        },
+        {
+          "id": "f_loop",
+          "type": "node",
+          "parent": "1",
+          "label": "loop"
+        },
+        {
+          "id": "f_loopg",
+          "type": "node",
+          "parent": "1",
+          "label": "[por cada línea del CSV]"
+        },
+        {
+          "id": "f_alt1",
+          "type": "node",
+          "parent": "1",
+          "label": "alt"
+        },
+        {
+          "id": "f_alt1g",
+          "type": "node",
+          "parent": "1",
+          "label": "[campos válidos]"
+        },
+        {
+          "id": "f_alt2",
+          "type": "node",
+          "parent": "1",
+          "label": "alt"
+        },
+        {
+          "id": "f_alt2g",
+          "type": "node",
+          "parent": "1",
+          "label": "[ID nuevo]"
+        },
+        {
+          "id": "d_alt2",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "d_alt2g",
+          "type": "node",
+          "parent": "1",
+          "label": "[ID repetido]"
+        },
+        {
+          "id": "d_alt1",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "d_alt1g",
+          "type": "node",
+          "parent": "1",
+          "label": "[campos inválidos]"
+        },
+        {
+          "id": "f_alt3",
+          "type": "node",
+          "parent": "1",
+          "label": "alt"
+        },
+        {
+          "id": "f_alt3g",
+          "type": "node",
+          "parent": "1",
+          "label": "[2. Buscar por ID]"
+        },
+        {
+          "id": "d_alt3a",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "d_alt3ag",
+          "type": "node",
+          "parent": "1",
+          "label": "[3. Listar por ciudad]"
+        },
+        {
+          "id": "d_alt3b",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "d_alt3bg",
+          "type": "node",
+          "parent": "1",
+          "label": "[4. Listar por edad]"
+        },
+        {
+          "id": "sep_fase",
+          "type": "node",
+          "parent": "1",
+          "label": "Consultas sobre los datos ya cargados (opciones 2, 3 y 4 del menú)"
+        },
+        {
+          "id": "life_U",
+          "type": "node",
+          "parent": "1",
+          "label": ":Usuario"
+        },
+        {
+          "id": "life_M",
+          "type": "node",
+          "parent": "1",
+          "label": ":MenuConsola"
+        },
+        {
+          "id": "life_C",
+          "type": "node",
+          "parent": "1",
+          "label": ":CargadorCSV"
+        },
+        {
+          "id": "life_V",
+          "type": "node",
+          "parent": "1",
+          "label": ":ValidadorCliente"
+        },
+        {
+          "id": "life_G",
+          "type": "node",
+          "parent": "1",
+          "label": ":GestorClientes"
+        },
+        {
+          "id": "act2",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "act3",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "act4",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "act5",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "act6",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "act7",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "act8",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "act9",
+          "type": "node",
+          "parent": "1"
+        },
+        {
+          "id": "msg10",
+          "type": "edge",
+          "parent": "1",
+          "label": "1: seleccionar «Cargar CSV» (ruta)"
+        },
+        {
+          "id": "msg11",
+          "type": "edge",
+          "parent": "1",
+          "label": "«create»  GestorClientes()"
+        },
+        {
+          "id": "msg12",
+          "type": "edge",
+          "parent": "1",
+          "label": "cargar(ruta, gestor)"
+        },
+        {
+          "id": "msg13",
+          "type": "edge",
+          "parent": "1",
+          "label": "validar(campos)"
+        },
+        {
+          "id": "msg14",
+          "type": "edge",
+          "parent": "1",
+          "label": "cliente: Cliente"
+        },
+        {
+          "id": "msg15",
+          "type": "edge",
+          "parent": "1",
+          "label": "agregar(cliente)"
+        },
+        {
+          "id": "self16",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "lbl17",
+          "type": "node",
+          "parent": "1",
+          "label": "indexar por id y ciudad"
+        },
+        {
+          "id": "self18",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "lbl19",
+          "type": "node",
+          "parent": "1",
+          "label": "registrar_valido()"
+        },
+        {
+          "id": "msg20",
+          "type": "edge",
+          "parent": "1",
+          "label": "ClienteDuplicadoError"
+        },
+        {
+          "id": "self21",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "lbl22",
+          "type": "node",
+          "parent": "1",
+          "label": "registrar_error(línea, motivo)"
+        },
+        {
+          "id": "msg23",
+          "type": "edge",
+          "parent": "1",
+          "label": "ErrorValidacion"
+        },
+        {
+          "id": "self24",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "lbl25",
+          "type": "node",
+          "parent": "1",
+          "label": "registrar_error(línea, motivo)"
+        },
+        {
+          "id": "msg26",
+          "type": "edge",
+          "parent": "1",
+          "label": "resultado: ResultadoCarga"
+        },
+        {
+          "id": "msg27",
+          "type": "edge",
+          "parent": "1",
+          "label": "resumen: válidos / inválidos"
+        },
+        {
+          "id": "msg28",
+          "type": "edge",
+          "parent": "1",
+          "label": "elegir una consulta (2, 3 o 4)"
+        },
+        {
+          "id": "msg29",
+          "type": "edge",
+          "parent": "1",
+          "label": "buscar_por_id(id)"
+        },
+        {
+          "id": "msg30",
+          "type": "edge",
+          "parent": "1",
+          "label": "cliente: Cliente | None"
+        },
+        {
+          "id": "msg31",
+          "type": "edge",
+          "parent": "1",
+          "label": "muestra el cliente o «no existe»"
+        },
+        {
+          "id": "msg32",
+          "type": "edge",
+          "parent": "1",
+          "label": "listar_por_ciudad(ciudad)"
+        },
+        {
+          "id": "msg33",
+          "type": "edge",
+          "parent": "1",
+          "label": "clientes: list[Cliente]"
+        },
+        {
+          "id": "msg34",
+          "type": "edge",
+          "parent": "1",
+          "label": "tabla de clientes de la ciudad"
+        },
+        {
+          "id": "msg35",
+          "type": "edge",
+          "parent": "1",
+          "label": "listar_por_edad()"
+        },
+        {
+          "id": "msg36",
+          "type": "edge",
+          "parent": "1",
+          "label": "clientes ordenados (menor a mayor)"
+        },
+        {
+          "id": "msg37",
+          "type": "edge",
+          "parent": "1",
+          "label": "tabla ordenada por edad"
+        }
+      ]
+    }
+  ]
+}

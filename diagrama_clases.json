@@ -1,0 +1,558 @@
+{
+  "version": "32.7.9",
+  "pages": [
+    {
+      "id": "diagrama_clases",
+      "name": "diagrama_clases",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "t1",
+          "type": "node",
+          "parent": "1",
+          "label": "Diagrama de clases — Sistema de gestión de clientes (carga de CSV y consultas)"
+        },
+        {
+          "id": "t2",
+          "type": "node",
+          "parent": "1",
+          "label": "Verde: lógica de la aplicación   ·   Azul: datos   ·   Rojo: excepciones"
+        },
+        {
+          "id": "cls_Menu",
+          "type": "node",
+          "parent": "1",
+          "label": "MenuConsola"
+        },
+        {
+          "id": "cls_Menu_a0",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _gestor: GestorClientes"
+        },
+        {
+          "id": "cls_Menu_a1",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _cargador: CargadorCSV"
+        },
+        {
+          "id": "cls_Menu_a2",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _resultado: ResultadoCarga"
+        },
+        {
+          "id": "cls_Menu_a3",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _ruta_csv: str"
+        },
+        {
+          "id": "cls_Menu_a4",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- LIMITE_PANTALLA: int = 20"
+        },
+        {
+          "id": "cls_Menu_sep",
+          "type": "node",
+          "parent": "cls_Menu"
+        },
+        {
+          "id": "cls_Menu_m0",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "+ ejecutar(): void"
+        },
+        {
+          "id": "cls_Menu_m1",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _cargar_csv(): void"
+        },
+        {
+          "id": "cls_Menu_m2",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _buscar_por_id(): void"
+        },
+        {
+          "id": "cls_Menu_m3",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _listar_por_ciudad(): void"
+        },
+        {
+          "id": "cls_Menu_m4",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _listar_por_edad(): void"
+        },
+        {
+          "id": "cls_Menu_m5",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _ver_invalidos(): void"
+        },
+        {
+          "id": "cls_Menu_m6",
+          "type": "node",
+          "parent": "cls_Menu",
+          "label": "- _mostrar_lista(titulo: str, clientes: list[Cliente]): void"
+        },
+        {
+          "id": "cls_Cargador",
+          "type": "node",
+          "parent": "1",
+          "label": "CargadorCSV"
+        },
+        {
+          "id": "cls_Cargador_a0",
+          "type": "node",
+          "parent": "cls_Cargador",
+          "label": "- _validador: ValidadorCliente"
+        },
+        {
+          "id": "cls_Cargador_sep",
+          "type": "node",
+          "parent": "cls_Cargador"
+        },
+        {
+          "id": "cls_Cargador_m0",
+          "type": "node",
+          "parent": "cls_Cargador",
+          "label": "+ cargar(ruta: str, gestor: GestorClientes): ResultadoCarga"
+        },
+        {
+          "id": "cls_Gestor",
+          "type": "node",
+          "parent": "1",
+          "label": "GestorClientes"
+        },
+        {
+          "id": "cls_Gestor_a0",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "- _por_id: dict[int, Cliente]"
+        },
+        {
+          "id": "cls_Gestor_a1",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "- _por_ciudad: dict[str, list[Cliente]]"
+        },
+        {
+          "id": "cls_Gestor_a2",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "- _ordenados_edad: list[Cliente]"
+        },
+        {
+          "id": "cls_Gestor_sep",
+          "type": "node",
+          "parent": "cls_Gestor"
+        },
+        {
+          "id": "cls_Gestor_m0",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "+ agregar(cliente: Cliente): void"
+        },
+        {
+          "id": "cls_Gestor_m1",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "+ buscar_por_id(id: int): Cliente"
+        },
+        {
+          "id": "cls_Gestor_m2",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "+ listar_por_ciudad(ciudad: str): list[Cliente]"
+        },
+        {
+          "id": "cls_Gestor_m3",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "+ listar_por_edad(): list[Cliente]"
+        },
+        {
+          "id": "cls_Gestor_m4",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "+ ciudades(): list[str]"
+        },
+        {
+          "id": "cls_Gestor_m5",
+          "type": "node",
+          "parent": "cls_Gestor",
+          "label": "+ total(): int"
+        },
+        {
+          "id": "cls_Validador",
+          "type": "node",
+          "parent": "1",
+          "label": "ValidadorCliente"
+        },
+        {
+          "id": "cls_Validador_a0",
+          "type": "node",
+          "parent": "cls_Validador",
+          "label": "+ NUM_CAMPOS: int = 5"
+        },
+        {
+          "id": "cls_Validador_a1",
+          "type": "node",
+          "parent": "cls_Validador",
+          "label": "+ EDAD_MIN / EDAD_MAX: int = 0 / 120"
+        },
+        {
+          "id": "cls_Validador_a2",
+          "type": "node",
+          "parent": "cls_Validador",
+          "label": "+ EMAIL_REGEX: Pattern"
+        },
+        {
+          "id": "cls_Validador_sep",
+          "type": "node",
+          "parent": "cls_Validador"
+        },
+        {
+          "id": "cls_Validador_m0",
+          "type": "node",
+          "parent": "cls_Validador",
+          "label": "+ validar(campos: list[str]): Cliente"
+        },
+        {
+          "id": "cls_Validador_m1",
+          "type": "node",
+          "parent": "cls_Validador",
+          "label": "+ normalizar_ciudad(ciudad: str): str"
+        },
+        {
+          "id": "cls_Cliente",
+          "type": "node",
+          "parent": "1",
+          "label": "Cliente"
+        },
+        {
+          "id": "cls_Cliente_a0",
+          "type": "node",
+          "parent": "cls_Cliente",
+          "label": "+ id: int"
+        },
+        {
+          "id": "cls_Cliente_a1",
+          "type": "node",
+          "parent": "cls_Cliente",
+          "label": "+ nombre: str"
+        },
+        {
+          "id": "cls_Cliente_a2",
+          "type": "node",
+          "parent": "cls_Cliente",
+          "label": "+ email: str"
+        },
+        {
+          "id": "cls_Cliente_a3",
+          "type": "node",
+          "parent": "cls_Cliente",
+          "label": "+ ciudad: str"
+        },
+        {
+          "id": "cls_Cliente_a4",
+          "type": "node",
+          "parent": "cls_Cliente",
+          "label": "+ edad: int"
+        },
+        {
+          "id": "cls_Cliente_sep",
+          "type": "node",
+          "parent": "cls_Cliente"
+        },
+        {
+          "id": "cls_Cliente_m0",
+          "type": "node",
+          "parent": "cls_Cliente",
+          "label": "+ __str__(): str"
+        },
+        {
+          "id": "cls_Resultado",
+          "type": "node",
+          "parent": "1",
+          "label": "ResultadoCarga"
+        },
+        {
+          "id": "cls_Resultado_a0",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ total_lineas: int"
+        },
+        {
+          "id": "cls_Resultado_a1",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ validos: int"
+        },
+        {
+          "id": "cls_Resultado_a2",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ normalizados: int"
+        },
+        {
+          "id": "cls_Resultado_a3",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ errores: list[ErrorRegistro]"
+        },
+        {
+          "id": "cls_Resultado_sep",
+          "type": "node",
+          "parent": "cls_Resultado"
+        },
+        {
+          "id": "cls_Resultado_m0",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ invalidos(): int"
+        },
+        {
+          "id": "cls_Resultado_m1",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ registrar_valido(normalizado: bool): void"
+        },
+        {
+          "id": "cls_Resultado_m2",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ registrar_error(linea: int, contenido: str, motivo: str): void"
+        },
+        {
+          "id": "cls_Resultado_m3",
+          "type": "node",
+          "parent": "cls_Resultado",
+          "label": "+ resumen(): str"
+        },
+        {
+          "id": "cls_ErrorReg",
+          "type": "node",
+          "parent": "1",
+          "label": "ErrorRegistro"
+        },
+        {
+          "id": "cls_ErrorReg_a0",
+          "type": "node",
+          "parent": "cls_ErrorReg",
+          "label": "+ linea: int"
+        },
+        {
+          "id": "cls_ErrorReg_a1",
+          "type": "node",
+          "parent": "cls_ErrorReg",
+          "label": "+ contenido: str"
+        },
+        {
+          "id": "cls_ErrorReg_a2",
+          "type": "node",
+          "parent": "cls_ErrorReg",
+          "label": "+ motivo: str"
+        },
+        {
+          "id": "cls_ErrorReg_sep",
+          "type": "node",
+          "parent": "cls_ErrorReg"
+        },
+        {
+          "id": "cls_ErrorVal",
+          "type": "node",
+          "parent": "1",
+          "label": "«exception»\nErrorValidacion",
+          "html": "«exception»<br><b>ErrorValidacion</b>"
+        },
+        {
+          "id": "cls_ErrorVal_a0",
+          "type": "node",
+          "parent": "cls_ErrorVal",
+          "label": "+ motivos: list[str]"
+        },
+        {
+          "id": "cls_ErrorVal_sep",
+          "type": "node",
+          "parent": "cls_ErrorVal"
+        },
+        {
+          "id": "cls_Duplicado",
+          "type": "node",
+          "parent": "1",
+          "label": "«exception»\nClienteDuplicadoError",
+          "html": "«exception»<br><b>ClienteDuplicadoError</b>"
+        },
+        {
+          "id": "cls_Duplicado_sep",
+          "type": "node",
+          "parent": "cls_Duplicado"
+        },
+        {
+          "id": "cls_Duplicado_m0",
+          "type": "node",
+          "parent": "cls_Duplicado",
+          "label": "+ __init__(id_cliente: int)"
+        },
+        {
+          "id": "r_menu_gestor",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Menu",
+          "target": "cls_Gestor",
+          "label": "usa"
+        },
+        {
+          "id": "m2",
+          "type": "node",
+          "parent": "1",
+          "label": "1"
+        },
+        {
+          "id": "m3",
+          "type": "node",
+          "parent": "1",
+          "label": "1"
+        },
+        {
+          "id": "r_menu_carg",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Menu",
+          "target": "cls_Cargador",
+          "label": "usa"
+        },
+        {
+          "id": "m4",
+          "type": "node",
+          "parent": "1",
+          "label": "1"
+        },
+        {
+          "id": "m5",
+          "type": "node",
+          "parent": "1",
+          "label": "1"
+        },
+        {
+          "id": "r_carg_gestor",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Cargador",
+          "target": "cls_Gestor",
+          "label": "«use»"
+        },
+        {
+          "id": "r_carg_valid",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Cargador",
+          "target": "cls_Validador",
+          "label": "valida con"
+        },
+        {
+          "id": "m6",
+          "type": "node",
+          "parent": "1",
+          "label": "1"
+        },
+        {
+          "id": "m7",
+          "type": "node",
+          "parent": "1",
+          "label": "1"
+        },
+        {
+          "id": "r_carg_res",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Cargador",
+          "target": "cls_Resultado",
+          "label": "«create»"
+        },
+        {
+          "id": "r_menu_res",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Menu",
+          "target": "cls_Resultado",
+          "label": "último resultado"
+        },
+        {
+          "id": "m8",
+          "type": "node",
+          "parent": "1",
+          "label": "0..1"
+        },
+        {
+          "id": "r_valid_cli",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Validador",
+          "target": "cls_Cliente",
+          "label": "«create»"
+        },
+        {
+          "id": "r_gestor_cli",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Gestor",
+          "target": "cls_Cliente",
+          "label": "almacena"
+        },
+        {
+          "id": "m9",
+          "type": "node",
+          "parent": "1",
+          "label": "0..*"
+        },
+        {
+          "id": "r_valid_exc",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Validador",
+          "target": "cls_ErrorVal",
+          "label": "«throws»"
+        },
+        {
+          "id": "r_dup_exc",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Duplicado",
+          "target": "cls_ErrorVal"
+        },
+        {
+          "id": "r_res_err",
+          "type": "edge",
+          "parent": "1",
+          "source": "cls_Resultado",
+          "target": "cls_ErrorReg",
+          "label": "errores"
+        },
+        {
+          "id": "m10",
+          "type": "node",
+          "parent": "1",
+          "label": "0..*"
+        },
+        {
+          "id": "nota",
+          "type": "node",
+          "parent": "1",
+          "label": "Reglas de validación (ValidadorCliente)\n• id: entero positivo y único (si se repite: ClienteDuplicadoError)\n• nombre y email obligatorios; email con formato válido\n• ciudad obligatoria; se normaliza ('manta' → 'Manta')\n• edad: entero entre 0 y 120\n• línea incompleta o con columna extra → inválida\nLos inválidos se reportan en ResultadoCarga y se ignoran.",
+          "html": "<b>Reglas de validación (ValidadorCliente)</b><br>• id: entero positivo y único (si se repite: ClienteDuplicadoError)<br>• nombre y email obligatorios; email con formato válido<br>• ciudad obligatoria; se normaliza ('manta' → 'Manta')<br>• edad: entero entre 0 y 120<br>• línea incompleta o con columna extra → inválida<br>Los inválidos se reportan en ResultadoCarga y se ignoran."
+        }
+      ]
+    }
+  ]
+}
